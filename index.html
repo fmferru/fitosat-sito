@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fitosat">
 <meta property="og:title" content="Fitosat – Monitoraggio satellitare di vigneti e colture">
-<meta property="og:description" content="Scopri quali piante stanno soffrendo, prima che sia evidente in campo. Fitosat osserva le tue coltivazioni dal satellite e ti avvisa quando qualcosa non va.">
+<meta property="og:description" content="Scopri quali piante stanno soffrendo, prima che sia evidente in campo. Fitosat osserva le tue coltivazioni dal satellite e ti segnala dove qualcosa non va.">
 <meta property="og:url" content="https://fitosat.it/">
 <meta property="og:locale" content="it_IT">
 <meta property="og:image" content="https://fitosat.it/img/og-image.jpg">
@@ -20,7 +20,8 @@
 <link rel="preload" as="image" href="img/orbit-p.webp" imagesrcset="img/orbit-p-900.webp 900w, img/orbit-p.webp 1750w" imagesizes="max(100vw, 58.4vh)" media="(orientation: portrait)">
 <link rel="preload" as="image" href="img/orbit-l.webp" imagesrcset="img/orbit-l-1600.webp 1600w, img/orbit-l.webp 3200w" imagesizes="max(100vw, 160vh)" media="(orientation: landscape)">
 <link rel="preload" as="font" type="font/woff2" href="fonts/goudy-400.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="fonts/averia-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/newsreader-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/questrial-400.woff2" crossorigin>
 <link rel="canonical" href="https://fitosat.it/">
 <link rel="alternate" hreflang="it" href="https://fitosat.it/">
 <link rel="alternate" hreflang="en" href="https://fitosat.it/en/">
@@ -37,12 +38,16 @@
 <style>
   /* Font incorporati nel file (licenza SIL Open Font License): nessuna richiesta a server esterni */
   @font-face { font-family: "Averia Serif Libre"; font-weight: 700; font-display: swap; src: url("fonts/averia-700.woff2") format("woff2"); }
-  @font-face { font-family: "Averia Serif Libre"; font-weight: 400; font-display: swap; src: url("fonts/averia-400.woff2") format("woff2"); }
+  @font-face { font-family: "Newsreader"; font-weight: 400; font-display: swap; src: url("fonts/newsreader-400.woff2") format("woff2"); }
+  @font-face { font-family: "Newsreader"; font-weight: 600 700; font-display: swap; src: url("fonts/newsreader-600.woff2") format("woff2"); }
+  @font-face { font-family: "IBM Plex Mono"; font-weight: 400 500; font-display: swap; src: url("fonts/plexmono-400.woff2") format("woff2"); }
+  @font-face { font-family: "IBM Plex Mono"; font-weight: 600 700; font-display: swap; src: url("fonts/plexmono-600.woff2") format("woff2"); }
+  @font-face { font-family: "Questrial"; font-weight: 400; font-display: swap; src: url("fonts/questrial-400.woff2") format("woff2"); }
   @font-face { font-family: "Sorts Mill Goudy"; font-weight: 400; font-display: swap; src: url("fonts/goudy-400.woff2") format("woff2"); }
   :root {
     --title: "Sorts Mill Goudy", "Averia Serif Libre", Georgia, serif;
     --display: "Averia Serif Libre", Georgia, "Times New Roman", serif;
-    --text: "Averia Serif Libre", Georgia, "Times New Roman", serif;
+    --text: "Newsreader", Georgia, "Times New Roman", serif;
     --bg: #f4ebe6;
     --surface: #ffffff;
     --ink: #24161d;
@@ -192,7 +197,7 @@
   .intro-logo .wordmark { fill: #fff; }
   .intro-logo .logo-dark { display: inline; }
   .intro-logo .logo-light { display: none; }
-  .intro-logo .tagline { color: #e6cfd8; font-size: min(1.2rem, 4.6vw); margin-top: .6rem; width: max-content; max-width: 92vw; white-space: normal; text-wrap: balance; position: relative; left: 50%; transform: translateX(-50%); }
+  .intro-logo .tagline { font-family: "Questrial", "Avenir Next", "Segoe UI", sans-serif; color: #e6cfd8; font-size: min(1.2rem, 4.6vw); margin-top: .6rem; width: max-content; max-width: 92vw; white-space: normal; text-wrap: balance; position: relative; left: 50%; transform: translateX(-50%); }
   .intro-slogan { position: absolute; z-index: 2; left: 0; right: 0; top: 40vh; bottom: 0; margin: 0 auto; max-width: 900px; padding: 1rem 1.5rem 2rem; display: flex; flex-direction: column; justify-content: center; text-align: center; color: #fff; opacity: 0; will-change: opacity, transform; }
   .intro-slogan h1 { font-size: clamp(1.7rem, min(5vw, 6.2vh), 3.9rem); letter-spacing: -0.01em; margin-bottom: 1.25rem; text-shadow: 0 2px 18px rgba(0,0,0,.25); }
   .intro-slogan .lead { font-size: clamp(0.95rem, 2.2vh, 1.15rem); color: #f5ebee; margin: 0 auto; }
@@ -400,7 +405,7 @@
   footer .foot-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
   footer a { color: var(--muted); }
   /* Etichette e cornici */
-  :root { --mono: var(--text); }
+  :root { --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; }
   .idx, .specs dt, .hud::after, .stats cite, .tag, .crop-legend, .state-legend {
     font-family: var(--mono); font-weight: 500; letter-spacing: .02em;
   }
@@ -889,6 +894,16 @@
   .group .flow h3::before { font-size: .85rem; }
   @media (max-width: 760px) { .group h3, .group .flow h3, #cropTitle, .pilotbox h3, .panel h3, .vine-why h3 { font-size: 1.4rem; } }
   .intro .lead { text-wrap: balance; }
+  /* Parti tecniche: griglia, passaggi, comandi ed etichette sulle immagini */
+  .specs dd, .tabs button, .crops button, .switch, .hint, .phone-bar, .phone-bar small, .phone-note, .phone-note strong,
+  .flow .fv-note, .flow .fv-note strong, .group .vine-fig .vine-uses h4 { font-family: var(--mono); letter-spacing: -.01em; }
+  .specs dd, .tabs button, .crops button, .switch, .hint { font-weight: 600; font-size: .875rem; }
+  .specs dd { line-height: 1.5; }
+  .phone-bar { font-size: .84rem; } .phone-bar small { font-size: .62rem; } .phone-note strong, .flow .fv-note strong { font-size: .74rem; }
+  .phone-note, .phone-note span, .flow .fv-note span { font-size: .66rem; }
+  .stats cite { font-family: var(--text); letter-spacing: 0; font-size: .875rem; }
+  body { font-size: 1.125rem; }
+  @media (max-width: 760px) { .group .vine-fig .vine-uses h4 { font-size: .58rem; letter-spacing: -.045em; padding-left: .15rem; padding-right: .15rem; } }
 </style>
 <noscript><style>
   .menubtn, .langnav, .brandbar, .barbg { display: none !important; }
